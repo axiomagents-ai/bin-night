@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#f8f6ef">
+<title>Bin Night</title>
+<style>
+:root{color-scheme:light;--paper:#f8f6ef;--white:#fffdf7;--ink:#231b36;--muted:#625a6c;--line:#e4dfe5;--purple:#32234c;--lime:#e4f58f}
+*{box-sizing:border-box}
+body{margin:0;background:#eae5ee;color:var(--ink);font:16px/1.45 system-ui,-apple-system,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7762a6;outline-offset:3px}
+.app{max-width:480px;margin:auto;min-height:100dvh;background:var(--paper);padding:24px 22px calc(74px + env(safe-area-inset-bottom));position:relative}
+header,.section-title,.row,.actions,.notice,.sheet-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:31px}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:-.9px;font-weight:820}
+.logo{display:grid;place-items:center;width:35px;height:35px;border-radius:12px;background:var(--purple);color:var(--lime);font-size:23px;line-height:1}
+.badge,.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.35px;text-transform:uppercase}
+.badge{border:1px solid #dcd4e4;border-radius:20px;padding:6px 9px;color:#584670}
+h1,h2,h3,p{margin:0}
+h1{font-size:44px;line-height:1.03;letter-spacing:-2.8px;margin:5px 0 9px}
+.intro{margin:0 0 22px;color:var(--muted);font-size:14px}
+.eyebrow{color:#6c5587}
+.hero{border-radius:24px;background:var(--purple);color:#fffdf7;overflow:hidden;padding:20px;position:relative;isolation:isolate}
+.hero .eyebrow{color:#e0d3f6}
+.hero h2{font-size:32px;line-height:1.08;letter-spacing:-1.2px;margin:9px 0 4px;max-width:175px}
+.hero p{font-size:13px;color:#e0d3ee;max-width:175px}
+.hero-copy{min-height:116px;position:relative;z-index:1}
+.art{position:absolute;width:157px;height:136px;right:7px;top:8px;pointer-events:none}
+.orb{position:absolute;right:8px;top:13px;width:102px;height:102px;border-radius:50%;background:#514068}
+.spark{position:absolute;color:#f4ecff;font-size:21px;right:12px;top:8px}
+.spark.small{font-size:12px;right:113px;top:37px}
+.bin{position:absolute;width:48px;height:65px;border-radius:6px 6px 10px 10px;top:54px;left:40px;background:#a990d4;color:#6b568e;transform:rotate(-12deg);box-shadow:inset -7px 0 #0002,0 4px 0 #211735}
+.bin:before{content:"";position:absolute;left:-5px;right:-5px;top:-5px;height:9px;border-radius:4px;background:inherit;border:2px solid #34264a}
+.bin:after{content:"";position:absolute;left:14px;top:17px;width:15px;height:27px;border:solid currentColor;border-width:0 2px}
+.bin.front{background:#e4f58f;color:#7f8e41;top:47px;left:82px;transform:rotate(9deg)}
+.wheel{position:absolute;bottom:-6px;right:2px;width:13px;height:13px;border:3px solid #241835;background:#806e9c;border-radius:50%}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 13px;position:relative}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#554269;color:#fff;font-size:12px;font-weight:650;border-radius:20px;padding:4px 9px}
+.dot{background:var(--swatch,#a693c4);width:8px;height:8px;border-radius:50%;flex:none}
+.primary,.secondary,.text-button{border:0;border-radius:12px;font-weight:750;font-size:14px;min-height:44px;padding:10px 14px}
+.primary{color:var(--ink);background:var(--lime)}
+.hero .primary,.wide{width:100%}
+.secondary{background:#ebe4f2}
+.text-button{background:transparent;color:#594375;padding-inline:5px}
+.notice{margin-top:12px;border:1px solid #e0d8e7;border-radius:14px;background:#f1ebf5;padding:5px 10px 5px 12px}
+.notice strong,.notice span{display:block;font-size:12px}
+.notice span{color:var(--muted);font-size:11px}
+.notice button{flex:none}
+section{margin-top:21px}
+.section-title{margin-bottom:6px}
+.section-title h2{font-size:21px;letter-spacing:-.65px}
+.section-title .muted{font-size:12px}
+.list{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row{padding:10px 11px;justify-content:flex-start;min-height:58px}
+.row+.row{border-top:1px solid var(--line)}
+.date-tile{background:#efe8f4;min-width:38px;text-align:center;line-height:1.02;padding:6px 3px;border-radius:8px;flex:none}
+.date-tile small{display:block;font-size:9px;text-transform:uppercase;font-weight:800;color:#624e78}
+.date-tile b{font-size:17px}
+.row strong{display:block;font-size:13px}
+.row p,.muted{color:var(--muted);font-size:12px}
+.row .text-button{margin-left:auto;min-width:44px}
+.empty{color:var(--muted);padding:14px;font-size:13px}
+nav{position:fixed;bottom:0;inset-inline:0;margin:auto;width:100%;max-width:480px;display:flex;background:var(--paper);border-top:1px solid var(--line);padding:6px 20px calc(8px + env(safe-area-inset-bottom));z-index:2}
+nav button{width:50%;min-height:52px;border:0;border-radius:12px;background:none;color:var(--muted);font-size:11px;font-weight:750}
+nav button[aria-current=page]{background:#ebe3f2;color:#422c60}
+nav span{display:block;font-size:19px;line-height:1.2}
+dialog{border:0;border-radius:22px;padding:20px;width:min(440px,calc(100% - 28px));max-height:calc(100dvh - 26px);overflow:auto;background:var(--white);color:var(--ink);box-shadow:0 18px 50px #1d122e55}
+dialog::backdrop{background:#201732a8}
+.sheet-top{align-items:flex-start;margin-bottom:12px}
+.sheet-top h2{font-size:25px;letter-spacing:-.8px}
+.sheet-top button{margin-top:-4px}
+form{display:grid;gap:13px}
+label{display:grid;gap:5px;font-size:13px;font-weight:750;min-width:0}
+input,select{width:100%;min-width:0;border:1px solid #d6cce0;border-radius:10px;min-height:44px;padding:8px;background:#fff}
+.check{display:flex;align-items:center;gap:9px}
+.check input{width:20px;min-height:20px;accent-color:var(--purple)}
+.actions{margin-top:3px}
+.actions .primary{flex:1}
+.error{color:#a2244e;font-size:13px}
+.notification{border-radius:16px;padding:15px;background:#efe8f4;margin:14px 0}
+.notification strong{display:block;margin:5px 0;font-size:17px}
+.notification p{font-size:14px}
+.status{font-size:12px;font-weight:700}
+.status:not(:empty){margin-top:10px;padding:8px 10px;border-radius:10px;background:#eef4d6}
+[hidden]{display:none!important}
+@media(max-width:355px){.app{padding-inline:15px}.art{right:0;transform:scale(.84);transform-origin:right top}.hero h2{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><span class="logo" aria-hidden="true">☾</span>Bin Night</div>
+    <span class="badge">Sample schedule</span>
+  </header>
+  <main id="screen"></main>
+  <p id="status" class="status" role="status"></p>
+  <nav aria-label="Main">
+    <button type="button" data-page="home" aria-current="page"><span aria-hidden="true">☾</span>Next up</button>
+    <button type="button" data-page="schedule"><span aria-hidden="true">▦</span>Schedule</button>
+  </nav>
+</div>
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-top">
+    <h2 id="sheet-title"></h2>
+    <button type="button" class="text-button" id="close-sheet" aria-label="Close">✕</button>
+  </div>
+  <div id="sheet-content"></div>
+</dialog>
+<script>
+'use strict';
+const KEY = 'axiom-bin-night-v1';
+const TYPES = {
+  waste: {name:'General waste', color:'#bb9ce8'},
+  recycling: {name:'Recycling', color:'#d9ee7b'},
+  garden: {name:'Garden waste', color:'#83bfab'}
+};
+const screen = document.querySelector('#screen');
+const status = document.querySelector('#status');
+const sheet = document.querySelector('#sheet');
+const sheetContent = document.querySelector('#sheet-content');
+
+function localDate(date) {
+  return [date.getFullYear(), String(date.getMonth() + 1).padStart(2,'0'), String(date.getDate()).padStart(2,'0')].join('-');
+}
+function dateAt(value, time = '12:00') {
+  return new Date(value + 'T' + time + ':00');
+}
+function addDays(value, days) {
+  const date = dateAt(value);
+  date.setDate(date.getDate() + days);
+  return localDate(date);
+}
+function dayNumber(value) {
+  return Date.parse(value + 'T00:00:00Z') / 86400000;
+}
+function formatDate(value, options = {weekday:'short', month:'short', day:'numeric'}) {
+  return dateAt(value).toLocaleDateString('en-US', options);
+}
+function timeLabel(value) {
+  return dateAt('2026-01-01', value).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+}
+function today() {
+  return localDate(new Date());
+}
+function sample() {
+  const first = addDays(today(), 1);
+  return {
+    patterns: {waste:{start:first,interval:7}, recycling:{start:first,interval:14}},
+    changes: {}, done: {}, reminder:{enabled:true,time:'19:00'}
+  };
+}
+function readState() {
+  try {
+    const value = JSON.parse(localStorage.getItem(KEY));
+    if (value?.patterns && value.changes && value.done && value.reminder) return value;
+    const initial = sample();
+    localStorage.setItem(KEY, JSON.stringify(initial));
+    return initial;
+  } catch {
+    status.textContent = 'Saved storage could not be read. You can still try the sample schedule.';
+    return sample();
+  }
+}
+let state = readState();
+let page = 'home';
+function save(next, message) {
+  state = next;
+  try {
+    localStorage.setItem(KEY, JSON.stringify(next));
+    status.textContent = message;
+  } catch {
+    status.textContent = 'Changed for this visit. Browser storage is unavailable.';
+  }
+  if (sheet.open) sheet.close();
+  render();
+}
+function eventKey(type, original) {
+  return type + ':' + original;
+}
+function upcoming(limit = 56) {
+  const start = today();
+  const end = addDays(start, limit);
+  const groups = new Map();
+  for (const [type, pattern] of Object.entries(state.patterns)) {
+    if (!TYPES[type]) continue;
+    const firstOffset = Math.max(0, Math.ceil((dayNumber(start) - dayNumber(pattern.start)) / pattern.interval)) * pattern.interval;
+    function include(original, actual) {
+      if (actual < start || actual > end) return;
+      if (!groups.has(actual)) groups.set(actual, []);
+      groups.get(actual).push({type, original, actual});
+    }
+    for (let original = addDays(pattern.start, firstOffset); original <= end; original = addDays(original, pattern.interval)) {
+      if (!(eventKey(type, original) in state.changes)) include(original, original);
+    }
+    for (const [key, actual] of Object.entries(state.changes)) {
+      const [changedType, original] = key.split(':');
+      if (changedType === type && actual) include(original, actual);
+    }
+  }
+  return Array.from(groups, ([date, events]) => ({date, events})).sort((a, b) => a.date.localeCompare(b.date));
+}
+function names(group) {
+  return Array.from(new Set(group.events.map(event => TYPES[event.type].name))).join(' + ');
+}
+function binsOut(event) {
+  return state.done[eventKey(event.type,event.original)] === event.actual;
+}
+function completed(group) {
+  return group.events.every(binsOut);
+}
+function reminderTarget(schedule, now = new Date()) {
+  let firstPending;
+  let latestDue;
+  for (const group of schedule) {
+    const events = group.events.filter(event => !binsOut(event));
+    if (!events.length) continue;
+    const day = addDays(group.date, -1);
+    const due = state.reminder.enabled && now >= dateAt(day, state.reminder.time);
+    const target = {date:group.date, events, day, due};
+    firstPending ??= target;
+    if (due) latestDue = target;
+  }
+  // Keep today's collection on the overview while reminding about tomorrow.
+  return latestDue ?? firstPending;
+}
+function reminderLine(target) {
+  if (!state.reminder.enabled) return 'Reminders are off';
+  if (!target) return 'No bins left to put out';
+  if (target.due) return 'Due now · ' + names(target);
+  return formatDate(target.day,{weekday:'short',month:'short',day:'numeric'}) + ' at ' + timeLabel(state.reminder.time);
+}
+function row(group) {
+  const date = dateAt(group.date);
+  const moved = group.events.some(event => event.original !== group.date);
+  return '<div class="row"><div class="date-tile" aria-hidden="true"><small>' +
+    formatDate(group.date,{weekday:'short'}) + '</small><b>' + date.getDate() + '</b></div><div><strong>' +
+    names(group) + '</strong><p>' + formatDate(group.date,{month:'long',day:'numeric'}) +
+    (completed(group) ? ' · Bins out' : '') + (moved ? ' · Holiday change' : '') + '</p></div>' +
+    '<button class="text-button" data-change="' + group.date + '" aria-label="Change collection on ' +
+    formatDate(group.date) + '">Edit</button></div>';
+}
+function home() {
+  const schedule = upcoming();
+  const next = schedule[0];
+  let markup = '<p class="eyebrow">Household collections</p><h1 tabindex="-1">Next up</h1><p class="intro">Know which bins to put out, and when.</p>';
+  if (!next) {
+    return markup + '<div class="hero"><h2>No collection due</h2><p>There are no pickups in the next eight weeks.</p><br><button class="primary" data-page="schedule">Manage schedule</button></div>';
+  }
+  const when = next.date === today() ? 'Today' : next.date === addDays(today(),1) ? 'Tomorrow' : formatDate(next.date,{weekday:'long'});
+  markup += '<div class="hero"><div class="art" aria-hidden="true"><div class="orb"></div><span class="spark">✦</span><span class="spark small">✧</span><div class="bin"><i class="wheel"></i></div><div class="bin front"><i class="wheel"></i></div></div>' +
+    '<div class="hero-copy"><p class="eyebrow">Next collection</p><h2>' + when + '</h2><p>' +
+    formatDate(next.date,{month:'long',day:'numeric'}) + (next.events.some(event=>event.original!==next.date) ? ' · Holiday change' : '') +
+    '</p></div><div class="chips">' + Array.from(new Set(next.events.map(event=>event.type))).map(type =>
+      '<span class="chip"><i class="dot" style="--swatch:' + TYPES[type].color + '"></i>' + TYPES[type].name + '</span>').join('') +
+    '</div><button class="primary" data-done="' + next.date + '">' +
+    (completed(next) ? '✓ Bins out · Undo' : '✓ Mark bins out') + '</button></div>';
+  markup += '<div class="notice"><div><strong>Evening reminder</strong><span aria-live="polite">' + reminderLine(reminderTarget(schedule)) +
+    '</span></div><button class="text-button" data-preview>Preview</button></div>' +
+    '<section><div class="section-title"><h2>Coming up</h2><span class="muted">Collection days</span></div><div class="list">' +
+    schedule.slice(1,4).map(row).join('') + '</div></section>';
+  return markup;
+}
+function scheduleView() {
+  const patterns = Object.entries(TYPES).map(([type, details]) => {
+    const pattern = state.patterns[type];
+    return '<div class="row"><i class="dot" style="--swatch:' + details.color + '"></i><div><strong>' + details.name +
+      '</strong><p>' + (pattern ? (pattern.interval === 7 ? 'Weekly' : 'Every two weeks') +
+        ' · ' + formatDate(pattern.start,{weekday:'long'}) : 'No pattern set') +
+      '</p></div><button class="text-button" data-pattern="' + type + '" aria-label="' +
+      (pattern ? 'Edit ' : 'Set ') + details.name + '">' + (pattern ? 'Edit' : 'Set up') + '</button></div>';
+  }).join('');
+  const changes = Object.entries(state.changes)
+    .map(([key,actual])=>({key,actual,original:key.split(':')[1],type:key.split(':')[0]}))
+    .filter(change=>change.original>=today() || (change.actual && change.actual>=today()))
+    .sort((a,b)=>a.original.localeCompare(b.original));
+  return '<p class="eyebrow">Household collections</p><h1 tabindex="-1">Schedule</h1><p class="intro">Set your usual collection days and one-off changes.</p>' +
+    '<section><div class="section-title"><h2>Bin patterns</h2></div><div class="list">' + patterns + '</div></section>' +
+    '<section><div class="section-title"><h2>Holiday changes</h2><button class="text-button" data-change="">Add change</button></div>' +
+    '<div class="list">' + (changes.length ? changes.map(change=>'<div class="row"><div><strong>' + TYPES[change.type].name +
+    '</strong><p>' + formatDate(change.original) + ' → ' + (change.actual ? formatDate(change.actual) : 'Skipped') +
+    '</p></div><button class="text-button" data-reset="' + change.key + '">Restore</button></div>').join('') :
+      '<p class="empty">Move or skip a collection without changing the usual pattern.</p>') + '</div></section>' +
+    '<section><div class="section-title"><h2>Reminder</h2></div><div class="list"><div class="row"><div><strong>' +
+    (state.reminder.enabled ? 'Evening before · ' + timeLabel(state.reminder.time) : 'Reminders are off') +
+    '</strong><p>In-app reminder</p></div><button class="text-button" data-reminder aria-label="Edit reminder">Edit</button></div></div></section>';
+}
+function render() {
+  screen.innerHTML = page === 'home' ? home() : scheduleView();
+  document.querySelectorAll('nav [data-page]').forEach(button => {
+    if (button.dataset.page === page) button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  });
+}
+function show(title, markup) {
+  document.querySelector('#sheet-title').textContent = title;
+  sheetContent.innerHTML = markup;
+  sheet.showModal();
+}
+const formEnd = '<p class="error" role="alert" hidden></p><div class="actions"><button type="button" class="secondary" data-close>Cancel</button><button class="primary" type="submit">Save</button></div></form>';
+function onSubmit(handler) {
+  sheetContent.querySelector('form').addEventListener('submit', event => {
+    event.preventDefault();
+    handler(new FormData(event.currentTarget));
+  });
+}
+function error(message) {
+  const element = sheetContent.querySelector('.error');
+  element.hidden = false;
+  element.textContent = message;
+}
+function editPattern(type) {
+  const pattern = state.patterns[type];
+  show(TYPES[type].name, '<form><label>First collection<input type="date" name="start" required min="1970-01-01" max="2099-12-31" value="' +
+    (pattern?.start || addDays(today(),1)) + '"></label><label>Repeats<select name="interval"><option value="7">Every week</option>' +
+    '<option value="14"' + (pattern?.interval === 14 ? ' selected' : '') + '>Every two weeks</option></select></label>' +
+    '<p class="muted">Changing the pattern clears holiday changes and bins-out history for this bin.</p>' +
+    (pattern ? '<button class="text-button" type="button" data-remove="' + type + '">Remove pattern</button>' : '') + formEnd);
+  onSubmit(data=>{
+    const start = data.get('start');
+    const interval = Number(data.get('interval'));
+    if (start === pattern?.start && interval === pattern.interval) {
+      sheet.close();
+      return;
+    }
+    const next = withoutPatternHistory(type);
+    next.patterns[type] = {start,interval};
+    save(next,'Collection pattern saved.');
+  });
+}
+function withoutPatternHistory(type) {
+  const next = structuredClone(state);
+  for (const record of [next.changes,next.done]) {
+    for (const key of Object.keys(record)) {
+      if (key.startsWith(type + ':')) delete record[key];
+    }
+  }
+  return next;
+}
+function editChange(date) {
+  const groups = upcoming();
+  let events = groups.flatMap(group=>group.events);
+  if (!events.length) {
+    show('Holiday change','<p>Add a collection pattern with a pickup in the next eight weeks first.</p>');
+    return;
+  }
+  const focused = events.find(event=>event.actual === date) || events[0];
+  const choices = events.map(event=>{
+    const value = eventKey(event.type,event.original);
+    return '<option value="' + value + '"' + (event === focused ? ' selected' : '') + '>' + formatDate(event.actual) +
+      ' · ' + TYPES[event.type].name + '</option>';
+  }).join('');
+  show('Holiday change','<form><label>Collection<select name="event">' + choices + '</select></label>' +
+    '<label>Change<select name="mode"><option value="move">Move to another day</option><option value="skip">Skip this collection</option></select></label>' +
+    '<label id="new-date">New collection date<input type="date" name="actual" min="' + today() + '" max="2099-12-31" required value="' +
+    addDays(focused.actual,1) + '"></label>' + formEnd);
+  const form = sheetContent.querySelector('form');
+  const actual = form.elements.actual;
+  form.elements.event.addEventListener('change',()=>{
+    const event = events.find(item=>eventKey(item.type,item.original) === form.elements.event.value);
+    actual.value = addDays(event.actual,1);
+  });
+  form.elements.mode.addEventListener('change',()=>{
+    const skip = form.elements.mode.value === 'skip';
+    actual.disabled = skip;
+    document.querySelector('#new-date').hidden = skip;
+  });
+  onSubmit(data=>{
+    const key = data.get('event');
+    const [type, original] = key.split(':');
+    const replacement = data.get('mode') === 'skip' ? null : data.get('actual');
+    const event = events.find(item=>eventKey(item.type,item.original) === key);
+    if (replacement === event.actual) return error('Pick a different collection date.');
+    if (replacement) {
+      const offset = dayNumber(replacement) - dayNumber(state.patterns[type].start);
+      const regular = eventKey(type,replacement);
+      const duplicateRegular = offset >= 0 && offset % state.patterns[type].interval === 0 && !(regular in state.changes);
+      const duplicateMoved = Object.entries(state.changes).some(([other,target])=>other !== key && other.startsWith(type + ':') && target === replacement);
+      if (duplicateRegular || duplicateMoved) return error('This bin already has a collection on that date.');
+    }
+    const next = structuredClone(state);
+    if (replacement === original) delete next.changes[key];
+    else next.changes[key] = replacement;
+    delete next.done[key];
+    save(next,replacement ? 'Holiday collection date saved.' : 'Collection skipped.');
+  });
+}
+function editReminder() {
+  show('Evening reminder','<form><label class="check"><input name="enabled" type="checkbox"' + (state.reminder.enabled ? ' checked' : '') +
+    '> Show the in-app reminder</label><label>Time the evening before<input name="time" type="time" required value="' +
+    state.reminder.time + '"></label><p class="muted">The reminder appears here when it is due. This prototype does not send phone notifications.</p>' + formEnd);
+  onSubmit(data=>{
+    const next = structuredClone(state);
+    next.reminder = {enabled:data.has('enabled'),time:data.get('time')};
+    save(next,'Reminder preference saved.');
+  });
+}
+function preview() {
+  const target = reminderTarget(upcoming());
+  const done = '<button class="primary wide" data-close>Done</button>';
+  if (!target) {
+    show('Reminder preview','<p class="empty">No bins left to put out.</p>' + done);
+    return;
+  }
+  show('Reminder preview','<p class="muted">Sample notification. Your phone will not receive it.</p>' +
+    '<div class="notification"><span class="eyebrow">☾ Bin Night</span><strong>Put your bins out tonight</strong>' +
+    '<p>' + names(target) + ' · ' + formatDate(target.date) + '</p><p class="muted" style="margin-top:6px">' +
+    (target.due ? 'Due now · ' + timeLabel(state.reminder.time) : reminderLine(target)) +
+    '</p></div>' + done);
+}
+document.addEventListener('click', event=>{
+  const button = event.target.closest('button');
+  if (!button) return;
+  const data = button.dataset;
+  if (data.page) {
+    page = data.page;
+    status.textContent = '';
+    render();
+    window.scrollTo(0,0);
+    screen.querySelector('h1').focus({preventScroll:true});
+  } else if ('close' in data || button.id === 'close-sheet') {
+    sheet.close();
+  } else if (data.pattern) {
+    editPattern(data.pattern);
+  } else if (data.remove) {
+    const next = withoutPatternHistory(data.remove);
+    delete next.patterns[data.remove];
+    save(next,'Collection pattern removed.');
+  } else if ('change' in data) {
+    editChange(data.change);
+  } else if (data.reset) {
+    const [type, original] = data.reset.split(':');
+    const conflict = Object.entries(state.changes).some(([other, target]) =>
+      other !== data.reset && other.startsWith(type + ':') && target === original);
+    if (conflict) {
+      show('Collection already scheduled','<p>Move the other collection for this bin before restoring this date.</p>');
+      return;
+    }
+    const next = structuredClone(state);
+    delete next.changes[data.reset];
+    delete next.done[data.reset];
+    save(next,'Usual collection date restored.');
+  } else if ('reminder' in data) {
+    editReminder();
+  } else if ('preview' in data) {
+    preview();
+  } else if (data.done) {
+    const group = upcoming().find(item=>item.date === data.done);
+    if (!group) return render();
+    const wasDone = completed(group);
+    const next = structuredClone(state);
+    for (const item of group.events) {
+      const key = eventKey(item.type,item.original);
+      if (wasDone) delete next.done[key];
+      else next.done[key] = item.actual;
+    }
+    save(next,wasDone ? 'Bins-out mark undone.' : 'Bins marked out.');
+    screen.querySelector('[data-done]').focus({preventScroll:true});
+  }
+});
+render();
+let displayedDay = today();
+setInterval(()=>{
+  if (sheet.open) return;
+  if (displayedDay !== today()) {
+    displayedDay = today();
+    render();
+  } else {
+    const line = screen.querySelector('.notice span');
+    if (line) {
+      const message = reminderLine(reminderTarget(upcoming()));
+      if (line.textContent !== message) line.textContent = message;
+    }
+  }
+},15000);
+</script>
+</body>
+</html>
